@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello AI Workshop</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe, #f0fdf4);
+      color: #1f2937;
+    }
+    .card {
+      background: #ffffff;
+      padding: 40px 48px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      max-width: 480px;
+    }
+    h1 { margin-top: 0; color: #0f766e; }
+    #message { font-size: 1.1rem; line-height: 1.6; min-height: 3.2em; }
+    button {
+      margin-top: 16px;
+      padding: 12px 28px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #0f766e;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    button:hover { background: #115e59; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hello AI Workshop</h1>
+    <p id="message">ยินดีต้อนรับสู่เวิร์กช็อปทดลองใช้ AI (ข้อความสมมติ)</p>
+    <button id="changeBtn" type="button">กดเพื่อเปลี่ยนข้อความ</button>
+  </div>
+  <script>
+    const messages = [
+      "ยินดีต้อนรับสู่เวิร์กช็อปทดลองใช้ AI (ข้อความสมมติ)",
+      "สวัสดี! ปุ่มทำงานแล้ว ข้อความเปลี่ยนเรียบร้อย",
+      "ขอบคุณที่ร่วมทดลอง Hello AI Workshop"
+    ];
+    let index = 0;
+    document.getElementById("changeBtn").addEventListener("click", function () {
+      index = (index + 1) % messages.length;
+      document.getElementById("message").textContent = messages[index];
+    });
+  </script>
+</body>
+</html>
